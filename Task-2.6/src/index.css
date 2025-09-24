@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .drag-active {
+    @apply border-blue-400 bg-blue-50 ring-2 ring-blue-200;
+  }
+  
+  .progress-bar {
+    @apply bg-blue-600 rounded-full transition-all duration-300 ease-out;
+  }
+  
+  .document-card {
+    @apply bg-white border border-gray-200 rounded-lg hover:shadow-lg transition-shadow duration-300;
+  }
+  
+  .status-success {
+    @apply text-green-600 bg-green-50;
+  }
+  
+  .status-error {
+    @apply text-red-600 bg-red-50;
+  }
+  
+  .status-uploading {
+    @apply text-blue-600 bg-blue-50;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+/* Animation for file upload progress */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #e0e7ff 25%, transparent 37%, #e0e7ff 63%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Smooth transitions for interactive elements */
+.interactive-element {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+.interactive-element:hover {
+  @apply transform -translate-y-1 shadow-xl;
+}
+
+/* Focus styles for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2;
+}
+
+/* Mobile-first responsive utilities */
+@screen sm {
+  .responsive-grid {
+    @apply grid-cols-2;
+  }
+}
+
+@screen md {
+  .responsive-grid {
+    @apply grid-cols-3;
+  }
+}
+
+@screen lg {
+  .responsive-grid {
+    @apply grid-cols-4;
+  }
+}
+
+/* Enhanced responsive utilities */
+.responsive-text {
+  @apply text-sm sm:text-base;
+}
+
+.responsive-text-lg {
+  @apply text-base sm:text-lg lg:text-xl;
+}
+
+.responsive-text-xl {
+  @apply text-lg sm:text-xl lg:text-2xl;
+}
+
+.responsive-padding {
+  @apply p-3 sm:p-4 lg:p-6;
+}
+
+.responsive-margin {
+  @apply m-3 sm:m-4 lg:m-6;
+}
+
+.responsive-gap {
+  @apply gap-3 sm:gap-4 lg:gap-6;
+}
+
+.responsive-space-y {
+  @apply space-y-3 sm:space-y-4 lg:space-y-6;
+}
+
+/* Touch-friendly interactive elements */
+.touch-target {
+  @apply min-h-[44px] min-w-[44px];
+}
+
+/* Responsive container utilities */
+.container-responsive {
+  @apply w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8;
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 640px) {
+  .mobile-full-width {
+    @apply w-full;
+  }
+  
+  .mobile-stack {
+    @apply flex-col space-y-2 space-x-0;
+  }
+  
+  .mobile-center {
+    @apply text-center;
+  }
+  
+  .mobile-padding {
+    @apply px-4 py-3;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .tablet-grid-2 {
+    @apply grid-cols-2;
+  }
+  
+  .tablet-flex-row {
+    @apply flex-row;
+  }
+}
+
+/* Desktop optimizations */
+@media (min-width: 1025px) {
+  .desktop-grid-3 {
+    @apply grid-cols-3;
+  }
+  
+  .desktop-grid-4 {
+    @apply grid-cols-4;
+  }
+  
+  .desktop-sidebar {
+    @apply w-80;
+  }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-border {
+    @apply border;
+  }
+}
+
+/* Dark mode support (if needed in future) */
+@media (prefers-color-scheme: dark) {
+  .dark-mode {
+    @apply bg-gray-900 text-white;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .no-motion {
+    @apply transition-none;
+  }
+  
+  .no-motion * {
+    @apply transition-none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .print-hidden {
+    @apply hidden;
+  }
+  
+  .print-visible {
+    @apply block;
+  }
+}
